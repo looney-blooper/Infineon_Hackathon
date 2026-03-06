@@ -1,0 +1,33 @@
+model focus only on the C++ language
+target:
+
+
+plan:
+
+Phase 1: Core Architecture & FastAPI Backend (Hours 1 - 6)
+Hour 1-2: Environment Setup: Initialize a clean monorepo. Set up the Python virtual environment for the backend and the Node environment for the React frontend using Vite for rapid scaffolding.
+
+Hour 3-4: FastAPI Foundations: Build the REST API. Create async endpoints for /api/analyze-code and /api/batch-process. Use Pydantic models to strictly define the input payload (the buggy C++ code) and the output schema (bug classification, explanation, patched code).
+
+Hour 5-6: RAG Integration: Set up ChromaDB and a lightweight HuggingFace embedding model (all-MiniLM-L6-v2). Load your C++ documentation and competitive programming heuristics into the vector store.
+
+Phase 2: React Frontend & Code Editor (Hours 7 - 12)
+Hour 7-8: Interface Skeleton: Create a clean, split-pane layout in React: a code editor on the left and an analysis dashboard on the right for the bug reports.
+
+Hour 9-10: Monaco Editor Integration: Embed @monaco-editor/react. This provides C++ syntax highlighting, line numbers, and a professional IDE feel, which is vastly superior to a standard text area.
+
+Hour 11-12: State Management & API Connection: Use Axios or Fetch to connect the React UI to the FastAPI backend. Implement loading states so the UI remains responsive while waiting for the analysis.
+
+Phase 3: The AI Engine with Groq (Hours 13 - 18)
+Hour 13-14: Groq API Integration: Connect your backend to Groq using the openai/gpt-oss-120b model. Ensure you are using Groq's official Python SDK for the lowest latency.
+
+Hour 15-16: Prompt Engineering for Code: Craft the system prompt. Feed the isolated buggy line, the rule-based category, and the retrieved ChromaDB context into the Groq model. Instruct it to output strict JSON to easily populate your UI.
+
+Hour 17-18: The Diff Agent Pipeline: Wire the localization logic. When the frontend sends code, the backend should isolate the issue, query the vector DB, hit the Groq API, parse the JSON, and stream the patched diff back to the React UI.
+
+Phase 4: Polish & Presentation (Hours 19 - 24)
+Hour 19-20: CSV Batching & Export: Finalize the batch processing endpoint. Allow users to upload a dataset of buggy files in React, process them concurrently through FastAPI, and generate a downloadable CSV report.
+
+Hour 21-22: UI/UX Refinement: Add visual polish. Implement a diff viewer in React (like react-diff-viewer) to clearly show the "Incorrect Statement" versus the "Correct Statement" side-by-side.
+
+Hour 23-24: Research-Oriented Documentation: Draft a comprehensive README.md. Detail the modular architecture, the asynchronous FastAPI design, and the performance benefits of using Groq's high-speed inference for real-time debugging.
